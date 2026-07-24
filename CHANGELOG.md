@@ -1,9 +1,34 @@
 # Changelog - cv-matcher
 
-> **Version:** 0.1.0 · **Last updated:** 2026-06-26 · **Status:** Prepared for public release
+> **Version:** 0.3.1 · **Last updated:** 2026-07-24 · **Status:** Prepared for public release
 
 All notable changes to this project are documented in this file.
 The format is based on Keep a Changelog, and this project adheres to semantic versioning.
+
+## [0.3.1] - 2026-07-24 - Publication compliance fixes
+
+### Added
+- `01_docs/DECISIONS.md` - public excerpt of the decision log (ADR-005: public-release
+  preparation, translation, PII sanitization, pseudonymized aggregates), resolving the
+  `LESSONS_LEARNED_aggregerat.md` reference to ADR-005 that previously had no public
+  target.
+- `01_docs/HANDOVER.md` - generic public excerpt of the project handover.
+- `01_docs/GLOSSARY.md` - public excerpt of the glossary (Handle-with-care list,
+  abbreviations), resolving the `ARCHITECTURE.md` R-03 reference that previously had
+  no public target.
+- `01_docs/ARCHITECTURE.md` section 9: logic/data classification per file type,
+  edit-status classification per directory, and a publishability-level statement (B1).
+
+### Changed
+- `README.md` and `01_docs/ARCHITECTURE.md` version headers corrected from `0.1.0` to
+  `0.3.1`, matching `VERSION` and this changelog (previously out of sync since [0.2.0]).
+- `README.md` "Project conventions" section now links the `cowork-project-instructions`
+  standard's actual public repository instead of naming it without a resolvable
+  reference.
+
+### Verification
+- PII sweep over the new/changed files clean: no emails, phone numbers, personnummer,
+  absolute local paths, or secrets found.
 
 ## [0.3.0] - 2026-06-30 - Skills, community files, lessons
 
