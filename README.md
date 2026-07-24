@@ -1,6 +1,6 @@
 # cv-matcher
 
-> **Version:** 0.1.0 · **Last updated:** 2026-06-26 · **Status:** Prepared for public release
+> **Version:** 0.3.1 · **Last updated:** 2026-07-24 · **Status:** Prepared for public release
 
 A logic-and-prompt project that matches a candidate's CV and consulting profile
 against job ads and consulting assignments, and produces a tailored CV, cover
@@ -56,8 +56,9 @@ optional and not required - this project is self-contained.
 
 ## Project conventions
 
-This project follows the `cowork-projektinstruktioner` standard (platform-
-independent rules) and its application appendix. Per-machine instance values
+This project follows the
+[`cowork-project-instructions`](https://github.com/hagdahl/cowork-project-instructions)
+standard (platform-independent rules) and its implementation appendix. Per-machine instance values
 (absolute paths, model names, ports, account IDs) live in a local-only
 `cowork-configurations.md` - copy the committed template
 `cowork-configurations.example.md` and keep your copy out of git.
