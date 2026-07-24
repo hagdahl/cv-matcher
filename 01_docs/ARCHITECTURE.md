@@ -1,6 +1,6 @@
 # ARCHITECTURE - cv-matcher
 
-> **Version:** 0.1.0 · **Last updated:** 2026-06-26 · **Status:** Prepared for public release
+> **Version:** 0.3.1 · **Last updated:** 2026-07-24 · **Status:** Prepared for public release
 
 > Architecture analysis per B1.
 
@@ -126,3 +126,26 @@ All read via the assistant's Read/Glob (Windows API). No writes to `ads/` (that 
 ## 8. Verification method (A4)
 
 Per run: `04_tests/validation/promptval_checklist.md` with 11 items (typos, handle-with-care breach, ATS coverage, etc.).
+
+---
+
+## 9. Logic/data classification, edit status and publishability level (B1)
+
+**Publishability level: 3 - Public from the start**, for this published repository. The private working copy this repository is exported from was originally run at level 2 ("possibly public in the future"), the standard's default. The transition to level 3 happened via a clean-snapshot publication (a single squashed commit, no pre-sanitization history) documented in `CHANGELOG.md` ([0.2.0]-[0.3.0]) and `01_docs/DECISIONS.md` (ADR-005). Going forward, changes to this public repository are reviewed for A2 compliance before being pushed (A4).
+
+**Logic/data classification** (per file type in this published tree):
+
+| Path | Classification | Rationale |
+|---|---|---|
+| `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `LICENSE`, `VERSION`, `.gitignore` | Logic | Generic project metadata, no PD |
+| `config.example`, `cowork-configurations.example.md` | Logic | Templates with `<PLACEHOLDER>` values only, no real paths or secrets |
+| `01_docs/ARCHITECTURE.md`, `USER_GUIDE.md`, `cv-matcher_quickstart.md`, `SETUP_DATA.md`, `OPTIONAL_resume_matcher.md`, `lessons_learned_template.md`, `LESSONS_LEARNED.md`, `DECISIONS.md`, `HANDOVER.md`, `GLOSSARY.md` | Logic | Process/engineering documentation, generic by construction |
+| `01_docs/standardprompt_v1.md`, `standardprompt_v2.md` | Hybrid, resolved to logic | Prompt templates whose examples are abstract, not tied to a real ad or employer |
+| `01_docs/LESSONS_LEARNED_aggregerat.md`, `ATS_keywords_aggregerat.md` | Hybrid, published as logic | Cross-cutting aggregates; source tracks are pseudonymized (`SP-NN`, ADR-005), so the published form carries no identifying data even though the private source is track-specific |
+| `04_tests/validation/promptval_checklist.md`, `03_src/.keep` | Logic | Verification checklist / placeholder |
+| `skills/*/SKILL.md` | Logic | Reusable Cowork skill definitions, no project-specific data |
+| `.github/ISSUE_TEMPLATE/*` | Logic | Generic issue templates |
+
+**Not in this published tree** (classified as data or environment-specific, excluded per `.gitignore`'s "Publication exclusions"): the full `00_admin/` internal admin set (`CHANGELOG.md`, `DECISIONS.md` beyond ADR-005, `GLOSSARY.md` and `HANDOVER.md` beyond their public excerpts, `git_init.ps1`), `config.local`, `backup.settings.ini`, `05_logs/`, `06_exports/`, and any `*.log` file - these either point at real local paths, contain environment-specific secrets, or are writable pipeline state per the data-directory-placement rule in section 6.
+
+**Edit status per directory** (for this published tree): everything under `01_docs/`, `skills/`, `04_tests/`, `.github/` and the repo root is **editable**, with one exception - `01_docs/standardprompt_v1.md` is **read-only** (archived per ADR-003, never edited). `03_src/` is editable and currently holds only a placeholder (`.keep`); the decoupled `resume-matcher-runner/` integration lives in the private working copy only (`CHANGELOG.md` [0.2.0], "Removed").
